@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsTable from '../components/NewsTable.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { profile } from '../data/profile';
+import { newsItems } from '../data/news';
+import { publications } from '../data/publications';
+
+const recentNews = newsItems.slice(0, 5);
+const selectedPubs = publications.filter((p) => p.selected);
+---
+
+<BaseLayout activeNav="about" isHome={true}>
+  <header class="post-header">
+    <h1 class="post-title">
+      <span class="first-name">{profile.firstName}</span> {profile.lastName}
+      {profile.alias && <span class="name-alias">({profile.alias})</span>}
+    </h1>
+    <p class="post-subtitle" set:html={profile.subtitleHtml} />
+  </header>
+
+  <article>
+    <div class="clearfix">
+      <div class="profile">
+        <img
+          src={profile.avatar}
+          alt={`${profile.firstName} ${profile.lastName}`}
+          class="profile-img"
+          data-zoomable
+        />
+        <div class="profile-more-info">
+          {profile.addressLines.map((line) => (
+            <p>{line}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="bio-content">
+        {profile.bioParagraphsHtml.map((html) => (
+          <p set:html={html} />
+        ))}
+      </div>
+    </div>
+
+    <section class="section-block">
+      <h2 class="section-heading">
+        <a href="/news/">News</a>
+      </h2>
+      <NewsTable items={recentNews} scrollable={true} />
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">
+        <a href="/publications/">Selected Publications</a>
+      </h2>
+      <ol class="pub-list">
+        {selectedPubs.map((pub) => (
+          <PublicationItem pub={pub} />
+        ))}
+      </ol>
+    </section>
+
+    <section class="social-section" aria-label="Social links">
+      <SocialIcons size="lg" />
+      <p class="contact-note">{profile.contactNote}</p>
+    </section>
+  </article>
+</BaseLayout>

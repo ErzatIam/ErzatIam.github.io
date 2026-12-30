@@ -1,0 +1,26 @@
+---
+import type { NewsEntry } from '../data/news';
+
+interface Props {
+  items: NewsEntry[];
+  scrollable?: boolean;
+}
+
+const { items, scrollable = false } = Astro.props;
+---
+
+<div class={scrollable ? 'news-table-wrap' : ''}>
+  <table class="news-table">
+    <tbody>
+      {items.map((item) => (
+        <tr>
+          <th scope="row">{item.date}</th>
+          <td>
+            {item.tag && <code class="news-tag">{item.tag}</code>}
+            <span set:html={item.html} />
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

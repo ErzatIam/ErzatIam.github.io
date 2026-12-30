@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { cvData } from '../data/cv';
+---
+
+<BaseLayout title="CV" activeNav="cv">
+  <div class="page-title-row">
+    <h1 class="page-title">Curriculum Vitae</h1>
+    <a href={cvData.pdfPath} target="_blank" rel="noopener noreferrer" class="cv-pdf-link" title="Open CV PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="12" y1="18" x2="12" y2="12" />
+        <polyline points="9 15 12 18 15 15" />
+      </svg>
+      PDF
+    </a>
+  </div>
+  <p class="page-desc">Education, honors, and academic background.</p>
+
+  <div class="cv-layout">
+    <nav class="cv-toc" aria-label="CV sections">
+      <ul>
+        <li><a href="#basics">Basics</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#awards">Honors &amp; Awards</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <section id="basics" class="cv-card">
+        <h2 class="cv-card-title">Basics</h2>
+        <table class="cv-kv-table">
+          <tbody>
+            {cvData.basics.map((row) => (
+              <tr>
+                <td class="cv-kv-key">{row.key}</td>
+                <td>
+                  {row.href ? (
+                    <a href={row.href}>{row.value}</a>
+                  ) : (
+                    row.value
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section id="education" class="cv-card">
+        <h2 class="cv-card-title">Education</h2>
+        {cvData.education.map((edu) => (
+          <div class="cv-entry">
+            <div>
+              <span class="cv-date-pill">{edu.period}</span>
+              {edu.location && <div class="cv-entry-loc">{edu.location}</div>}
+            </div>
+            <div>
+              <div class="cv-entry-title">{edu.title}</div>
+              <div class="cv-entry-org">
+                {edu.organizationHtml ? (
+                  <span set:html={edu.organizationHtml} />
+                ) : (
+                  edu.organization
+                )}
+              </div>
+              {edu.bullets && (
+                <ul class="cv-entry-list">
+                  {edu.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section id="awards" class="cv-card">
+        <h2 class="cv-card-title">Honors &amp; Awards</h2>
+        {cvData.awards.map((award) => (
+          <div class="cv-entry">
+            <div>
+              <span class="cv-date-pill">{award.year}</span>
+            </div>
+            <div>
+              <div class="cv-entry-title">{award.title}</div>
+              {award.detail && <div class="cv-entry-org">{award.detail}</div>}
+            </div>
+          </div>
+        ))}
+      </section>
+    </div>
+  </div>
+</BaseLayout>

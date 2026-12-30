@@ -1,0 +1,104 @@
+---
+import type { Publication } from '../data/publications';
+
+interface Props {
+  pub: Publication;
+}
+
+const { pub } = Astro.props;
+const absId = `abs-${pub.id}`;
+const bibId = `bib-${pub.id}`;
+---
+
+<li class="pub-item" id={pub.id}>
+  <div class="pub-left">
+    <span class={`venue-badge ${pub.isPreprint ? 'venue-badge--preprint' : ''}`}>
+      {pub.badge}
+    </span>
+    {pub.preview && (
+      <img
+        src={pub.preview}
+        alt={`Overview figure of ${pub.title}`}
+        class="pub-preview"
+        data-zoomable
+        loading="lazy"
+      />
+    )}
+  </div>
+
+  <div class="pub-right">
+    <div class="pub-title">{pub.title}</div>
+
+    <div class="pub-authors">
+      {pub.authors.map((author, idx) => (
+        <>{author.isSelf ? <span class="author-self">{author.name}</span> : author.url ? <a href={author.url} target="_blank" rel="noopener noreferrer" class="author-link">{author.name}</a> : <span>{author.name}</span>}{idx < pub.authors.length - 1 ? ', ' : ''}</>
+      ))}
+    </div>
+
+    <div class="pub-venue">{pub.venue}</div>
+
+    <div class="pub-links">
+      {pub.abstract && (
+        <button
+          type="button"
+          class="pub-btn"
+          data-toggle-panel={absId}
+          data-panel-group={pub.id}
+          aria-expanded="false"
+          aria-controls={absId}
+        >
+          Abs
+        </button>
+      )}
+      {pub.arxiv && (
+        <a href={pub.arxiv} target="_blank" rel="noopener noreferrer" class="pub-btn">
+          arXiv
+        </a>
+      )}
+      {pub.pdf && (
+        <a href={pub.pdf} target="_blank" rel="noopener noreferrer" class="pub-btn">
+          PDF
+        </a>
+      )}
+      {pub.bibtex && (
+        <button
+          type="button"
+          class="pub-btn"
+          data-toggle-panel={bibId}
+          data-panel-group={pub.id}
+          aria-expanded="false"
+          aria-controls={bibId}
+        >
+          Bib
+        </button>
+      )}
+      {pub.code && (
+        <a href={pub.code} target="_blank" rel="noopener noreferrer" class="pub-btn">
+          Code
+        </a>
+      )}
+      {pub.website && (
+        <a href={pub.website} target="_blank" rel="noopener noreferrer" class="pub-btn">
+          Website
+        </a>
+      )}
+    </div>
+
+    {pub.abstract && (
+      <div id={absId} class="pub-panel" data-group={pub.id}>
+        <div class="pub-abstract-box">{pub.abstract}</div>
+      </div>
+    )}
+
+    {pub.bibtex && (
+      <div id={bibId} class="pub-panel" data-group={pub.id}>
+        <div class="pub-bibtex-wrap">
+          <button type="button" class="copy-bib-btn" data-copy-bib={pub.bibtex}>
+            Copy
+          </button>
+          <pre class="pub-bibtex-pre"><code>{pub.bibtex}</code></pre>
+        </div>
+      </div>
+    )}
+  </div>
+</li>

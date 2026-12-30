@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsTable from '../components/NewsTable.astro';
+import { newsItems } from '../data/news';
+---
+
+<BaseLayout title="News" activeNav="news">
+  <div class="page-title-row">
+    <h1 class="page-title">News</h1>
+  </div>
+  <p class="page-desc">Updates on papers, academic milestones, and awards.</p>
+
+  <NewsTable items={newsItems} />
+</BaseLayout>
